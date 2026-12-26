@@ -1,5 +1,11 @@
 name: Main workflow
-on: push
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
 env:
   github_username: gvasilevdk
   github_password: ${{ secrets.GITHUB_TOKEN }}
@@ -11,6 +17,8 @@ jobs:
     steps:
       - name: Clone down repository
         uses: actions/checkout@v4       
+        with:
+          fetch-depth: 0
       - name: Build application
         run: ci/build-app.sh
       - name: Test

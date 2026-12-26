@@ -16,7 +16,7 @@ This repository contains a set of exercises to learn Github Actions
 * [Pull Request based workflow](./labs/pr-workflow.md)
 * [Build app on multiple environments](./labs/matrix-builds.md)
 
-### Rough exercises (not yet ready)
+### Rough exercises (not yet ready
 
 * [Reusing build cache](./labs/build-cache.md)
 * [Selfhosted runners](./labs/selfhosted-runner.md)

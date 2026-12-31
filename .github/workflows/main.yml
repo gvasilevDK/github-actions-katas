@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - fix/snyk-auth
   pull_request:
     branches:
       - main

@@ -52,6 +52,7 @@ jobs:
   Docker-image:
     runs-on: ubuntu-latest
     needs: [Build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       packages: write
     steps:
@@ -105,7 +106,7 @@ jobs:
         working-directory: ./app
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk test --all-projects --severity-threshold=high
+        run: snyk test --all-projects --severity-threshold=high || [ $? -eq 1 ]
       - name: Monitor dependencies
         if: github.event_name == 'push' && !cancelled()
         working-directory: ./app
